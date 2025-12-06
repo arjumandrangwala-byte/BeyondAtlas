@@ -1,0 +1,149 @@
+/* Basic Reset & Background */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+  font-family: 'Lato', sans-serif;
+  position: relative;
+}
+
+/* Star Layers */
+#stars, #stars2, #stars3 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#stars {
+  background: transparent;
+  box-shadow: 
+    200px 300px #FFF,
+    400px 600px #FFF,
+    800px 900px #FFF,
+    1500px 1000px #FFF,
+    1200px 800px #FFF,
+    300px 1200px #FFF,
+    1700px 600px #FFF,
+    900px 400px #FFF;
+  width: 1px;
+  height: 1px;
+  animation: animStar 50s linear infinite;
+}
+
+#stars2 {
+  background: transparent;
+  box-shadow: 
+    400px 300px #FFF,
+    600px 500px #FFF,
+    900px 700px #FFF,
+    1400px 300px #FFF,
+    1600px 800px #FFF;
+  width: 2px;
+  height: 2px;
+  animation: animStar 100s linear infinite;
+}
+
+#stars3 {
+  background: transparent;
+  box-shadow: 
+    800px 200px #FFF,
+    1000px 400px #FFF,
+    1800px 600px #FFF;
+  width: 3px;
+  height: 3px;
+  animation: animStar 150s linear infinite;
+}
+
+@keyframes animStar {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-2000px);
+  }
+}
+
+/* Loader Container */
+.loading-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* Loading Text Blink */
+.loading-text {
+  font-size: 24px;
+  margin-top: 20px;
+  animation: blink 1s infinite;
+  color: rgb(255, 252, 243);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Fade Out */
+.hide {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation-name: rise, twinkle;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-2000px);
+    opacity: 0.8;
+  }
+}
+
+@keyframes drift-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-20px); }
+}
+
+@keyframes drift-right {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(20px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+.drift-left {
+  animation-name: rise, twinkle, drift-left;
+}
+
+.drift-right {
+  animation-name: rise, twinkle, drift-right;
+}

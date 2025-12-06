@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Loading Page</title>
+  <link rel="stylesheet" href="mid.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Dancing+Script:wght@700&family=Lato:300,400,700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: rgb(31, 56, 19);
+      color: white;
+      font-family: 'Cinzel', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      flex-direction: column;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .loading-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 1;
+    }
+
+    svg {
+      width: 80%;
+      height: auto;
+    }
+
+    .loading-text {
+      font-size: 24px;
+      margin-top: 20px;
+      animation: blink 1s infinite;
+      color: rgb(255, 252, 243);
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hide {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+    }
+
+    .tagline {
+      position: absolute;
+      font-family: 'Dancing Script', cursive;
+      font-size: 56px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(120deg, #aad7ff, #f3e5c0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transition: opacity 2s ease;
+      z-index: 2;
+    }
+
+    .tagline.show {
+      opacity: 1;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      0% {
+        text-shadow: 0 0 10px #aad7ff, 0 0 20px #f3e5c0;
+      }
+      100% {
+        text-shadow: 0 0 20px #aad7ff, 0 0 40px #f3e5c0;
+      }
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background-color: white;
+      opacity: 0.7;
+    }
+
+    .drift-left {
+      animation: driftLeft linear infinite;
+    }
+
+    .drift-right {
+      animation: driftRight linear infinite;
+    }
+
+    @keyframes driftLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-20px); }
+    }
+
+    @keyframes driftRight {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(20px); }
+    }
+  </style>
+</head>
+
+<body onclick="hideAll()">
+  <!-- Star Background -->
+  <div id="stars"></div>
+  <div id="stars2"></div>
+  <div id="stars3"></div>
+
+  <!-- Loader -->
+  <div class="loading-container" id="loader">
+    <svg viewBox="0 0 3387 1270" xmlns="http://www.w3.org/2000/svg">
+      <style>
+        .planePath {
+          fill: none;
+          stroke: white;
+          stroke-width: 8;
+          stroke-dasharray: 20,15;
+        }
+        .fil1 { fill: #d1d1d1; }
+        .fil2 { fill: #c0c0c0; }
+        .fil3 { fill: #b0b0b0; }
+        .fil4 { fill: #999999; }
+      </style>
+
+      <path id="planePath" class="planePath"
+        d="M-226 626c439,4 636,-213 934,-225 
+           755,-31 602,769 1334,658 
+           562,-86 668,-698 266,-908 
+           -401,-210 -893,189 -632,630 
+           260,441 747,121 1051,91 
+           360,-36 889,179 889,179" />
+
+      <g id="plane">
+        <polygon class="fil1" points="-141,-10 199,0 -198,-72 -188,-61 -171,-57 -184,-57" />
+        <polygon class="fil2" points="199,0 -141,-10 -163,63 -123,9" />
+        <polygon class="fil3" points="-95,39 -113,32 -123,9 -163,63 -105,53 -108,45 -87,48 -90,45 -103,41 -94,41" />
+        <path class="fil4" d="M-87 48l-21 -3 3 8 19 -4 -1 -1zm-26 -16l18 7 -2 -1 32 -7 -29 1 11 -4 -24 -1 -16 -18 10 23zm10 9l13 4 -4 -4 -9 0z" />
+        <polygon class="fil1" points="-83,28 -94,32 -65,31 -97,38 -86,49 -67,70 199,0 -123,9 -107,27" />
+        <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#planePath" />
+        </animateMotion>
+      </g>
+    </svg>
+    <div class="loading-text">Loading...</div>
+  </div>
+
+  <!-- Tagline -->
+  <div class="tagline" id="tagline">Go Beyond What Maps Show</div>
+
+  <!-- JavaScript -->
+  <script>
+    // Hide loader & show tagline after 6s
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hide');
+      document.getElementById('tagline').classList.add('show');
+    }, 6000);
+
+    // Star generator
+    function createStarField(count, size, speedRange) {
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        const sizePx = size + 'px';
+        const top = Math.random() * window.innerHeight;
+        const left = Math.random() * window.innerWidth;
+        const duration = speedRange[0] + Math.random() * (speedRange[1] - speedRange[0]);
+        const drift = Math.random() > 0.5 ? 'drift-left' : 'drift-right';
+
+        star.className = `star ${drift}`;
+        star.style.width = sizePx;
+        star.style.height = sizePx;
+        star.style.top = top + 'px';
+        star.style.left = left + 'px';
+        star.style.animationDuration = `${duration}s`;
+
+        document.body.appendChild(star);
+      }
+    }
+
+    createStarField(400, 1, [40, 60]);
+    createStarField(200, 2, [60, 80]);
+    createStarField(100, 3, [80, 100]);
+
+    // Hide all on click
+    function hideAll() {
+      document.getElementById('loader').classList.add('hide');
+      document.getElementById('tagline').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

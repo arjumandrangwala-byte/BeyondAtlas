@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #edff9e, #3e7c59, #33345a, #445069);
+  background-size: 400% 400%;
+  animation: earthFlow 20s ease infinite;
+}
+
+@keyframes earthFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
